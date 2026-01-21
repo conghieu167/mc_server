@@ -1,0 +1,24 @@
+[Unit]
+Description=Minecraft Server High Performance
+After=network.target
+
+[Service]
+# Chạy dưới quyền user mcserver (Bảo mật)
+User=mcserver
+Group=mcserver
+
+# Thư mục làm việc (Nơi chứa file server.jar)
+WorkingDirectory=/home/mcserver/server
+
+# Lệnh khởi động (Trỏ thẳng vào file start.sh bạn đã viết)
+ExecStart=/home/mcserver/server/start.sh
+
+# TỰ ĐỘNG KHỞI ĐỘNG LẠI nếu server bị crash
+Restart=on-failure
+RestartSec=10s
+
+# Tối ưu hóa bộ nhớ đệm
+StandardInput=null
+
+[Install]
+WantedBy=multi-user.target
